@@ -1,0 +1,6 @@
+payment_key,payment_method
+Payment_100,Credit Card
+Payment_101,PayPal
+Payment_102,Bank Transfer
+Payment_103,Apple Pay
+Payment_104,Debit Card

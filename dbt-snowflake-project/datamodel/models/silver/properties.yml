@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: silver_fact_table
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_dim_customer')
+              field: customer_key
+      - name: product_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_dim_product')
+              field: product_key
+      - name: quantity
+        tests:
+          - not_null
+      - name: unit_price
+        tests:
+          - not_null
+      - name: discount_pct
+        data_tests:
+          - not_null
+      - name: shipping_fee
+        data_tests:
+          - not_null
+      - name: total_revenue
+        data_tests:
+          - not_null
+      - name: product_category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Electronics', 'Audio', 'Computers', 'Home']
+      - name: customer_name
+        tests:
+          - not_null

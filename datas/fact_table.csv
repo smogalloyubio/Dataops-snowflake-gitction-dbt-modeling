@@ -1,0 +1,11 @@
+order_id,customer_key,product_key,location_key,payment_key,order_status_key,order_date,quantity,unit_price,discount_pct,shipping_fee,tax_rate,is_gift
+1001,C01,Prod_100,Loc_100,Payment_100,Status_100,2023-10-01,1,799.99,0.1,15.0,0.08,False
+1002,C02,Prod_101,Loc_101,Payment_101,Status_101,2023-10-02,2,349.5,0.0,12.0,0.08,False
+1003,C03,Prod_102,Loc_102,Payment_100,Status_100,2023-10-02,1,99.0,0.05,5.0,0.08,True
+1004,C04,Prod_103,Loc_103,Payment_102,Status_102,2023-10-03,1,1249.0,0.15,25.0,0.08,False
+1005,C05,Prod_104,Loc_104,Payment_100,Status_101,2023-10-04,3,45.0,0.0,8.5,0.08,False
+1006,C06,Prod_105,Loc_105,Payment_103,Status_102,2023-10-05,1,199.0,0.1,10.0,0.08,False
+1007,C07,Prod_106,Loc_106,Payment_101,Status_100,2023-10-05,2,79.99,0.0,7.5,0.08,True
+1008,C08,Prod_107,Loc_107,Payment_100,Status_102,2023-10-06,1,299.99,0.05,20.0,0.08,False
+1009,C09,Prod_108,Loc_108,Payment_104,Status_100,2023-10-07,1,180.0,0.1,18.0,0.08,False
+1010,C10,Prod_109,Loc_109,Payment_103,Status_101,2023-10-08,1,550.0,0.0,15.0,0.08,False

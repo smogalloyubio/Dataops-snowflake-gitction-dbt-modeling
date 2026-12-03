@@ -1,0 +1,20 @@
+[project]
+name = "dbt-snowflake-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Rukevwe Ubioworo", email = "smogalloyubio@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "dbt-core>=1.12.8",
+    "dbt-snowflake>=1.12.6",
+]
+
+[project.scripts]
+dbt-snowflake-project = "dbt_snowflake_project:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"

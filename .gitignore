@@ -1,0 +1,4 @@
+.env 
+dbt-snowflake-project/datamodel/profiles.yml 
+dbt-snowflake-project/datamodel/dbt_project.yml 
+dbt-snowflake-project/datamodel/dbt.log

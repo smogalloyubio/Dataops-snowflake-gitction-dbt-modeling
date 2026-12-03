@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: silver
+    database: MYDB
+    schema: silver
+    tables:
+      - name: silver_fact_table
+        description: Silver fact table in Snowflake.
+        columns:
+          - name: order_id
+            data_tests:
+              - not_null
+          - name: customer_key
+            data_tests:
+              - not_null
+          - name: product_key
+            data_tests:
+              - not_null
+          - name: total_revenue
+            data_tests:
+              - not_null
