@@ -426,7 +426,7 @@ To view the documentation locally:
 ```bash
 dbt docs serve
 ```
-
+![dbt doc ](https://github.com/smogalloyubio/Dataops-snowflake-gitction-dbt-modeling/blob/main/projectimage/Screenshot%202026-12-04%20at%2004.13.44.png)
 ## GitHub Actions Configuration
 
 To enable the automated pipeline, configure the following repository secrets in:
