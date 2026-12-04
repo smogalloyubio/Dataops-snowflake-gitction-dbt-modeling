@@ -1,0 +1,23 @@
+datamodel:
+  outputs:
+    dev:
+      account: CWMWVOS********
+      database: MYDB
+      password: *************
+      role: 'ACCOUNTADMIN'
+      schema: MYDB_SH
+      threads: 1
+      type: snowflake
+      user: UBIORUKEVWE
+      warehouse: COMPUTE_WH
+    prod:
+      account: CWMWVOS********
+      database: MYDB_PROD
+      password: ***********
+      role: 'ACCOUNTADMIN'
+      schema: MYDB_PROD
+      threads: 1
+      type: snowflake
+      user: UBIORUKEVWE
+      warehouse: COMPUTE_WH
+  target: dev
