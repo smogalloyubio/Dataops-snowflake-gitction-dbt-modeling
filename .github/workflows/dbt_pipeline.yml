@@ -95,7 +95,7 @@ jobs:
 
   dbt-prod-deploy:
     name: CD - Freshness, Build & Docs (prod)
-    if: github.event_name != 'pull_request'
+    needs: dbt-ci-check
     runs-on: ubuntu-latest
     environment: production
     defaults:
