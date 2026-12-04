@@ -105,7 +105,7 @@ Examples include:
 - Total orders and units sold.
 
 The Gold layer provides structured datasets that can be consumed by reporting tools and business intelligence platforms.
-
+![dbt dag flow](https://github.com/smogalloyubio/Dataops-snowflake-gitction-dbt-modeling/blob/main/projectimage/Screenshot%202026-12-04%20at%2004.27.05.png)
 ## dbt Data Quality and Testing
 
 Data quality is an important part of the transformation pipeline.
