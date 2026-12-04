@@ -198,53 +198,7 @@ This process automates the promotion of validated dbt transformations into the p
 
 ### Pipeline Flow
 
-```text
-       Developer Changes
-               |
-               v
-        Git Push to Main
-               |
-               v
-        GitHub Actions
-               |
-               v
-       Install dbt Adapter
-               |
-               v
-       Generate dbt Profile
-               |
-               v
-       Validate Connection
-               |
-               v
-         dbt Parse
-               |
-               v
-        dbt Compile
-               |
-               v
-        dbt Build (DEV)
-               |
-               v
-        CI Successful?
-           /       \
-         No         Yes
-         |           |
-         v           v
-       Stop     Production Job
-                     |
-                     v
-              Source Freshness
-                     |
-                     v
-               dbt Build (PROD)
-                     |
-                     v
-              Generate dbt Docs
-                     |
-                     v
-              Upload Artifacts
-```
+![gitaction workflow](https://github.com/smogalloyubio/Dataops-snowflake-gitction-dbt-modeling/blob/main/projectimage/Screenshot%202026-11-26%20at%2023.28.12.png)
 
 ## Development and Production Environments
 
