@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - "dbt-snowflake-project/datamodel/**"
-      - ".github/workflows/dbt_prod_pipeline.yml"
+      - ".github/workflows/dbt_pipeline.yml"
 
 env:
   DBT_PROJECT_DIR: dbt-snowflake-project/datamodel
