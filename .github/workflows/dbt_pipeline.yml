@@ -1,4 +1,4 @@
-name: dbt Snowflake CI/CD Pipeline
+name: dbt Snowflake CI/CD Pipeline pipe
 
 on:
   push:
