@@ -1,0 +1,184 @@
+name: dbt Snowflake CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dbt-snowflake-project/datamodel/**"
+      - ".github/workflows/dbt_pipeline.yml"
+
+env:
+  DBT_PROJECT_DIR: dbt-snowflake-project/datamodel
+  DBT_PROFILES_DIR: dbt-snowflake-project/datamodel
+  SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+  SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+  SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+  SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
+  SNOWFLAKE_WH: ${{ secrets.SNOWFLAKE_WH }}
+  SNOWFLAKE_DB: ${{ secrets.SNOWFLAKE_DB }}
+  SNOWFLAKE_PROD_ACCOUNT: ${{ secrets.SNOWFLAKE_PROD_ACCOUNT }}
+  SNOWFLAKE_PROD_USER: ${{ secrets.SNOWFLAKE_PROD_USER }}
+  SNOWFLAKE_PROD_PASSWORD: ${{ secrets.SNOWFLAKE_PROD_PASSWORD }}
+  SNOWFLAKE_PROD_ROLE: ${{ secrets.SNOWFLAKE_PROD_ROLE }}
+  SNOWFLAKE_PROD_DB: ${{ secrets.SNOWFLAKE_PROD }}
+
+jobs:
+  dbt-ci-check:
+    name: CI - Parse, Compile & Test (dev)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ env.DBT_PROJECT_DIR }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dbt-snowflake
+        run: |
+          python -m pip install --upgrade pip
+          pip install dbt-snowflake==1.12.6
+
+      - name: Generate profiles.yml dynamically
+        run: |
+          mkdir -p "${DBT_PROFILES_DIR}"
+          cat << 'EOF' > "${DBT_PROFILES_DIR}/profiles.yml"
+          datamodel:
+            outputs:
+              dev:
+                account: "${{ secrets.SNOWFLAKE_ACCOUNT }}"
+                database: "MYDB"
+                password: "${{ secrets.SNOWFLAKE_PASSWORD }}"
+                role: "ACCOUNTADMIN"
+                schema: "MYDB_SH"
+                threads: 1
+                type: snowflake
+                user: "UBIORUKEVWE"
+                warehouse: "COMPUTE_WH"
+              prod:
+                account: "${{ secrets.SNOWFLAKE_PROD_ACCOUNT }}"
+                database: "MYDB_PROD"
+                password: "${{ secrets.SNOWFLAKE_PROD_PASSWORD }}"
+                role:  "ACCOUNTADMIN"
+                schema: "MYDB_PROD"
+                threads: 1
+                type: snowflake
+                user: "UBIORUKEVWE"
+                warehouse: "COMPUTE_WH"
+            target: dev
+          EOF
+          chmod 755 "${DBT_PROFILES_DIR}/profiles.yml"
+
+      - name: Install dbt packages
+        run: dbt parse --target dev
+
+      - name: Verify Snowflake connection (dev)
+        run: dbt debug --target dev
+
+      - name: Parse & compile project
+        run: |
+          dbt parse --target dev
+          dbt compile --target dev
+
+      - name: Build and test models in dev
+        run: dbt build --target dev
+
+      - name: Build and test models in dev
+        run: dbt test --target dev
+
+  dbt-prod-deploy:
+    name: CD - Freshness, Build & Docs (prod)
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ env.DBT_PROJECT_DIR }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dbt-snowflake
+        run: |
+          python -m pip install --upgrade pip
+          pip install dbt-snowflake==1.12.6
+
+      - name: Generate profiles.yml dynamically
+        run: |
+          mkdir -p "${DBT_PROFILES_DIR}"
+          cat << 'EOF' > "${DBT_PROFILES_DIR}/profiles.yml"
+          datamodel:
+            outputs:
+              dev:
+                account: "${{ secrets.SNOWFLAKE_ACCOUNT }}"
+                database: "MYDB"
+                password: "${{ secrets.SNOWFLAKE_PASSWORD }}"
+                role: "ACCOUNTADMIN"
+                schema: "MYDB_SH"
+                threads: 1
+                type: snowflake
+                user: "UBIORUKEVWE"
+                warehouse: "COMPUTE_WH"
+              prod:
+                account: "${{ secrets.SNOWFLAKE_ACCOUNT }}"
+                database: "MYDBPROD"
+                password: "${{ secrets.SNOWFLAKE_PASSWORD }}"
+                role:  "ACCOUNTADMIN"
+                schema: "MYDB_SH"
+                threads: 1
+                type: snowflake
+                user: "UBIORUKEVWE"
+                warehouse: "COMPUTE_WH"
+            target: dev
+          EOF
+          chmod 755 "${DBT_PROFILES_DIR}/profiles.yml"
+
+      - name: Install dbt packages
+        run: dbt parse --target prod
+
+      - name: Verify Snowflake connection (prod)
+        run: dbt debug --target prod
+
+      - name: Parse project for prod
+        run: dbt parse --target prod
+
+      - name: Check source freshness
+        run: dbt source freshness --target prod
+        continue-on-error: true
+
+      - name: Build snapshots, models, and tests in prod
+        run: |
+          dbt build --target prod
+          dbt test --target prod
+
+      - name: Generate dbt documentation & catalog
+        if: always()
+        run: dbt docs generate --target prod
+
+      - name: Upload dbt artifacts (manifest, catalog, run_results, logs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-prod-artifacts-${{ github.run_number }}
+          path: |
+            ${{ env.DBT_PROJECT_DIR }}/target/manifest.json
+            ${{ env.DBT_PROJECT_DIR }}/target/catalog.json
+            ${{ env.DBT_PROJECT_DIR }}/target/run_results.json
+            ${{ env.DBT_PROJECT_DIR }}/target/index.html
+            ${{ env.DBT_PROJECT_DIR }}/logs/dbt.log
+          retention-days: 14
