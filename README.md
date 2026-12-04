@@ -427,16 +427,5 @@ Potential improvements to extend the project include:
 - Use dedicated least-privilege Snowflake roles for CI/CD.
 - Add pull-request validation before merging changes into the production branch.
 
-## Author
 
-**Rukevwe Ubioworo**
-
-Data Engineering | Analytics Engineering | Cloud & DevOps
-
-- GitHub: [@smogalloyubio](https://github.com/smogalloyubio)
-- Project Repository: [Snowflake, dbt & GitHub Actions](https://github.com/smogalloyubio/Dataops-snowflake-gitction-dbt-modeling)
-
----
-
-*This project is a practical demonstration of building, testing and deploying SQL-based data transformation pipelines using Snowflake, dbt and GitHub Actions.*
 
