@@ -77,7 +77,7 @@ jobs:
 
       - name: Build and test models in dev
         run: dbt build --target dev --project-dir .
-        continue-on-error: true
+       
 
   dbt-prod-deploy:
     name: CD - Freshness, Build & Docs (prod)
@@ -141,11 +141,11 @@ jobs:
 
       - name: Check source freshness
         run: dbt source freshness --target prod --project-dir .
-        continue-on-error: true
+        
 
       - name: Build snapshots, models, and tests in prod
         run: dbt build --target prod --project-dir .
-        contuinue-on-error: true
+   
 
       - name: Generate dbt documentation & catalog
         if: always()

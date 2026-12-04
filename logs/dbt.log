@@ -1,0 +1,16 @@
+[0m05:28:41.531924 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ddc24ba63c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ddc26a59090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ddc23367890>]}
+
+
+============================== 05:28:41.537503 | d7dcc913-6a0c-4084-9038-bd9c236ed539 ==============================
+[0m05:28:41.537503 [info ] [MainThread]: Running with dbt=1.12.8
+[0m05:28:41.538715 [debug] [MainThread]: running dbt with arguments {'empty': 'None', 'log_cache_events': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'cache_selected_only': 'False', 'introspect': 'True', 'maximum_seed_size_mib': '1', 'debug': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'no_print': 'None', 'printer_width': '80', 'static_parser': 'True', 'log_format': 'default', 'warn_error': 'None', 'quiet': 'False', 'log_path': 'logs', 'target_path': 'None', 'hints_enabled': 'True', 'use_colors': 'True', 'invocation_command': 'dbt clean', 'indirect_selection': 'eager', 'profiles_dir': '/home/codespace/.dbt', 'version_check': 'True', 'write_json': 'True', 'use_experimental_parser': 'False', 'fail_fast': 'False'}
+[0m05:28:41.540129 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /workspaces/Dataops-snowflake-gitction-dbt-modeling/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m05:28:41.541995 [debug] [MainThread]: Resource report: {"command_name": "clean", "command_success": false, "command_wall_clock_time": 0.16351247, "process_in_blocks": "4416", "process_kernel_time": 0.18755, "process_mem_max_rss": "118548", "process_out_blocks": "8", "process_user_time": 2.023782}
+[0m05:28:41.542950 [debug] [MainThread]: Command `dbt clean` failed at 05:28:41.542789 after 0.16 seconds
+[0m05:28:41.543752 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ddc235aa780>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ddc235a7410>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ddc233adf20>]}
+[0m05:28:41.544999 [debug] [MainThread]: Flushing usage events
+[0m05:28:41.954729 [debug] [MainThread]: An error was encountered while trying to flush usage events
