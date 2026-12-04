@@ -5,22 +5,11 @@ on:
     branches: [main]
     paths:
       - "dbt-snowflake-project/datamodel/**"
-      - ".github/workflows/dbt_pipeline.yml"
+      - ".github/workflows/dbt_prod_pipeline.yml"
 
 env:
   DBT_PROJECT_DIR: dbt-snowflake-project/datamodel
-  DBT_PROFILES_DIR: dbt-snowflake-project/datamodel
-  SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-  SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-  SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
-  SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
-  SNOWFLAKE_WH: ${{ secrets.SNOWFLAKE_WH }}
-  SNOWFLAKE_DB: ${{ secrets.SNOWFLAKE_DB }}
-  SNOWFLAKE_PROD_ACCOUNT: ${{ secrets.SNOWFLAKE_PROD_ACCOUNT }}
-  SNOWFLAKE_PROD_USER: ${{ secrets.SNOWFLAKE_PROD_USER }}
-  SNOWFLAKE_PROD_PASSWORD: ${{ secrets.SNOWFLAKE_PROD_PASSWORD }}
-  SNOWFLAKE_PROD_ROLE: ${{ secrets.SNOWFLAKE_PROD_ROLE }}
-  SNOWFLAKE_PROD_DB: ${{ secrets.SNOWFLAKE_PROD }}
+  DBT_PROFILES_DIR: /tmp/dbt_profiles
 
 jobs:
   dbt-ci-check:
@@ -29,7 +18,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: ${{ env.DBT_PROJECT_DIR }}
+        working-directory: dbt-snowflake-project/datamodel
 
     steps:
       - name: Checkout repository
@@ -63,10 +52,10 @@ jobs:
                 user: "UBIORUKEVWE"
                 warehouse: "COMPUTE_WH"
               prod:
-                account: "${{ secrets.SNOWFLAKE_PROD_ACCOUNT }}"
+                account: "${{ secrets.SNOWFLAKE_ACCOUNT }}"
                 database: "MYDB_PROD"
-                password: "${{ secrets.SNOWFLAKE_PROD_PASSWORD }}"
-                role:  "ACCOUNTADMIN"
+                password: "${{ secrets.SNOWFLAKE_PASSWORD }}"
+                role: "ACCOUNTADMIN"
                 schema: "MYDB_PROD"
                 threads: 1
                 type: snowflake
@@ -74,31 +63,19 @@ jobs:
                 warehouse: "COMPUTE_WH"
             target: dev
           EOF
-          chmod 755 "${DBT_PROFILES_DIR}/profiles.yml"
+          chmod 600 "${DBT_PROFILES_DIR}/profiles.yml"
 
-      - name: Install dbt packages
+      - name: Install dbt packages and verify connection
         run: |
-          cd dbt-snowflake-project/datamodel
-          la -la 
+          dbt debug --target dev
 
-      - name: Install dbt packages
-        run: |
-          cd dbt-snowflake-project/datamodel
-          dbt parse --target dev
-
-      - name: Verify Snowflake connection (dev)
-        run: dbt debug --target dev
-
-      - name: Parse & compile project
+      - name: Parse and compile project
         run: |
           dbt parse --target dev
           dbt compile --target dev
 
       - name: Build and test models in dev
         run: dbt build --target dev
-
-      - name: Build and test models in dev
-        run: dbt test --target dev
 
   dbt-prod-deploy:
     name: CD - Freshness, Build & Docs (prod)
@@ -142,49 +119,36 @@ jobs:
                 user: "UBIORUKEVWE"
                 warehouse: "COMPUTE_WH"
               prod:
-                account: "${{ secrets.SNOWFLAKE_ACCOUNT }}"
-                database: "MYDBPROD"
-                password: "${{ secrets.SNOWFLAKE_PASSWORD }}"
-                role:  "ACCOUNTADMIN"
-                schema: "MYDB_SH"
+                account: "${{ secrets.SNOWFLAKE_PROD_ACCOUNT }}"
+                database: "MYDB_PROD"
+                password: "${{ secrets.SNOWFLAKE_PROD_PASSWORD }}"
+                role: "ACCOUNTADMIN"
+                schema: "MYDB_PROD"
                 threads: 1
                 type: snowflake
                 user: "UBIORUKEVWE"
                 warehouse: "COMPUTE_WH"
             target: dev
           EOF
-          chmod 755 "${DBT_PROFILES_DIR}/profiles.yml"
+          chmod 600 "${DBT_PROFILES_DIR}/profiles.yml"
 
-      - name: Install dbt packages
+      - name: Install dbt packages and verify connection
         run: |
-          cd dbt-snowflake-project/datamodel
-          ls -la 
-
-      - name: Install dbt packages
-        run: |
-         cd dbt-snowflake-project/datamodel
-         dbt parse --target prod
-
-      - name: Verify Snowflake connection (prod)
-        run: dbt debug --target prod
-
-      - name: Parse project for prod
-        run: dbt parse --target prod
+          dbt debug --target prod
+          dbt parse --target prod
 
       - name: Check source freshness
         run: dbt source freshness --target prod
         continue-on-error: true
 
       - name: Build snapshots, models, and tests in prod
-        run: |
-          dbt build --target prod
-          dbt test --target prod
+        run: dbt build --target prod
 
       - name: Generate dbt documentation & catalog
         if: always()
         run: dbt docs generate --target prod
 
-      - name: Upload dbt artifacts (manifest, catalog, run_results, logs)
+      - name: Upload dbt artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
