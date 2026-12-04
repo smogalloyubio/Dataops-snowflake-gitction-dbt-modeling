@@ -18,44 +18,8 @@ The project follows the Medallion Architecture to organise data transformations 
 ## Architecture
 
 ### End-to-End Data Flow
+![project workflow](https://github.com/smogalloyubio/Dataops-snowflake-gitction-dbt-modeling/blob/main/projectimage/Data%20Pipeline%20and%20CI_CD%20Workflow.png)
 
-```text
-        Business Data (CSV)
-                |
-                v
-       Python / Data Loading
-                |
-                v
-        Snowflake Warehouse
-                |
-                v
-          Bronze Layer
-       Raw/Staging Models
-                |
-                v
-          Silver Layer
-    Cleaning, Joins & Business
-           Transformations
-                |
-                v
-           Gold Layer
-     Business Aggregations
-                |
-                v
-       Analytics-Ready Data
-                |
-                v
-        Snowflake Production
-                ^
-                |
-        GitHub Actions CI/CD
-                ^
-                |
-          Git Repository
-                |
-                v
-           dbt Project
-```
 
 ## Technology Stack
 
