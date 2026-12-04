@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - "dbt-snowflake-project/datamodel/**"
-      - ".github/workflows/dbt_pipeline.yml"
+      - ".github/workflows/dbt_prod_pipeline.yml"
 
 env:
   DBT_PROJECT_DIR: dbt-snowflake-project/datamodel
@@ -52,9 +52,9 @@ jobs:
                 user: "UBIORUKEVWE"
                 warehouse: "COMPUTE_WH"
               prod:
-                account: "${{ secrets.SNOWFLAKE_ACCOUNT }}"
+                account: "${{ secrets.SNOWFLAKE_PROD_ACCOUNT }}"
                 database: "MYDB_PROD"
-                password: "${{ secrets.SNOWFLAKE_PASSWORD }}"
+                password: "${{ secrets.SNOWFLAKE_PROD_PASSWORD }}"
                 role: "ACCOUNTADMIN"
                 schema: "MYDB_PROD"
                 threads: 1
@@ -67,15 +67,16 @@ jobs:
 
       - name: Install dbt packages and verify connection
         run: |
-          dbt debug --target dev
+          dbt deps --project-dir .
+          dbt debug --target dev --project-dir .
 
       - name: Parse and compile project
         run: |
-          dbt parse --target dev
-          dbt compile --target dev
+          dbt parse --target dev --project-dir .
+          dbt compile --target dev --project-dir .
 
       - name: Build and test models in dev
-        run: dbt build --target dev
+        run: dbt build --target dev --project-dir .
 
   dbt-prod-deploy:
     name: CD - Freshness, Build & Docs (prod)
@@ -134,19 +135,20 @@ jobs:
 
       - name: Install dbt packages and verify connection
         run: |
-          dbt debug --target prod
-          dbt parse --target prod
+          dbt deps --project-dir .
+          dbt debug --target prod --project-dir .
+          dbt parse --target prod --project-dir .
 
       - name: Check source freshness
-        run: dbt source freshness --target prod
+        run: dbt source freshness --target prod --project-dir .
         continue-on-error: true
 
       - name: Build snapshots, models, and tests in prod
-        run: dbt build --target prod
+        run: dbt build --target prod --project-dir .
 
       - name: Generate dbt documentation & catalog
         if: always()
-        run: dbt docs generate --target prod
+        run: dbt docs generate --target prod --project-dir .
 
       - name: Upload dbt artifacts
         if: always()
@@ -154,9 +156,10 @@ jobs:
         with:
           name: dbt-prod-artifacts-${{ github.run_number }}
           path: |
-            ${{ env.DBT_PROJECT_DIR }}/target/manifest.json
-            ${{ env.DBT_PROJECT_DIR }}/target/catalog.json
-            ${{ env.DBT_PROJECT_DIR }}/target/run_results.json
-            ${{ env.DBT_PROJECT_DIR }}/target/index.html
-            ${{ env.DBT_PROJECT_DIR }}/logs/dbt.log
+            dbt-snowflake-project/datamodel/target/manifest.json
+            dbt-snowflake-project/datamodel/target/catalog.json
+            dbt-snowflake-project/datamodel/target/run_results.json
+            dbt-snowflake-project/datamodel/target/index.html
+            dbt-snowflake-project/datamodel/logs/dbt.log
           retention-days: 14
+          if-no-files-found: warn
