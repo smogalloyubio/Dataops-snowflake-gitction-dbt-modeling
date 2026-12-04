@@ -22,18 +22,23 @@ models:
       - name: quantity
         tests:
           - not_null
+          - not_positive
       - name: unit_price
         tests:
           - not_null
+          - not_negative
       - name: discount_pct
         data_tests:
           - not_null
+          - not_negative
       - name: shipping_fee
         data_tests:
           - not_null
+          - not_negative
       - name: total_revenue
         data_tests:
           - not_null
+          - not_positive
       - name: product_category
         tests:
           - not_null

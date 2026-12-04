@@ -33,6 +33,7 @@ select
     f.order_id,
     f.customer_key,
     f.product_key,
+    f.location_key,
     f.quantity,
     f.unit_price,
     f.discount_pct,
