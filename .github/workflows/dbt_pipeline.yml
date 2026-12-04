@@ -121,9 +121,9 @@ jobs:
                 user: "UBIORUKEVWE"
                 warehouse: "COMPUTE_WH"
               prod:
-                account: "${{ secrets.SNOWFLAKE_PROD_ACCOUNT }}"
-                database: "MYDB_PROD"
-                password: "${{ secrets.SNOWFLAKE_PROD_PASSWORD }}"
+                account: "${{ secrets.SNOWFLAKE_ACCOUNT }}"
+                database: "MYDBPROD"
+                password: "${{ secrets.SNOWFLAKE_PASSWORD }}"
                 role: "ACCOUNTADMIN"
                 schema: "MYDB_PROD"
                 threads: 1
