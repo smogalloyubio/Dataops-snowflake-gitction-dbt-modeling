@@ -77,6 +77,7 @@ jobs:
           chmod 755 "${DBT_PROFILES_DIR}/profiles.yml"
 
       - name: Install dbt packages
+        working-directory: dbt-snowflake-project/datamodel
         run: dbt parse --target dev
 
       - name: Verify Snowflake connection (dev)
@@ -101,7 +102,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: ${{ env.DBT_PROJECT_DIR }}
+        working-directory: dbt-snowflake-project/datamodel
 
     steps:
       - name: Checkout repository
