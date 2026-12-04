@@ -152,6 +152,8 @@ Examples include:
 
 Macros help reduce duplicated SQL and make transformations easier to maintain.
 
+![dbt build and test](https://github.com/smogalloyubio/Dataops-snowflake-gitction-dbt-modeling/blob/main/projectimage/Screenshot%202026-11-26%20at%2022.48.06.png)
+
 ## GitHub Actions – CI/CD Pipeline
 
 The project uses GitHub Actions to automate dbt validation and production deployment.
