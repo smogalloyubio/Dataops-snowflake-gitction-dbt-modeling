@@ -150,7 +150,14 @@ jobs:
           chmod 755 "${DBT_PROFILES_DIR}/profiles.yml"
 
       - name: Install dbt packages
-        run: dbt parse --target prod
+        run: |
+          cd dbt-snowflake-project/datamodel
+          ls -la 
+
+      - name: Install dbt packages
+        run: |
+         cd dbt-snowflake-project/datamodel
+         dbt parse --target prod
 
       - name: Verify Snowflake connection (prod)
         run: dbt debug --target prod
